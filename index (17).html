@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luminae Photobooth — Foto Bareng Walau Beda Lokasi</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <div class="brand">
+    <span class="sticker">✨</span>
+    <h1>Luminae Photobooth</h1>
+    <span class="sticker">✨</span>
+  </div>
+  <p class="tagline">Foto bareng pasangan/teman, walau beda layar</p>
+
+  <div id="error-banner" class="error-banner hidden"></div>
+
+  <!-- ============ SCREEN: HOME ============ -->
+  <section id="screen-home" class="screen">
+    <div class="polaroid-hero">
+      <svg class="camera" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="30" width="180" height="110" rx="20" fill="#FFFFFF" stroke="#4A2545" stroke-width="4"/>
+        <rect x="10" y="30" width="180" height="28" rx="14" fill="#FF8FB1" stroke="#4A2545" stroke-width="4"/>
+        <rect x="60" y="10" width="50" height="26" rx="8" fill="#FFFFFF" stroke="#4A2545" stroke-width="4"/>
+        <circle class="shutter-pulse" cx="100" cy="95" r="38" fill="#E7DBFF" stroke="#4A2545" stroke-width="4"/>
+        <circle cx="100" cy="95" r="22" fill="#B8F2E6" stroke="#4A2545" stroke-width="3"/>
+        <circle cx="160" cy="45" r="7" fill="#FFE08A" stroke="#4A2545" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <div class="panel">
+      <button id="btn-create" class="btn btn-primary">Buat Sesi Baru 💌</button>
+      <div class="divider">atau gabung pakai kode</div>
+      <div class="field">
+        <label for="input-join-code">Kode sesi dari pasanganmu</label>
+        <input id="input-join-code" type="text" maxlength="5" placeholder="A1B2C" autocomplete="off" />
+      </div>
+      <button id="btn-join" class="btn btn-secondary">Gabung Sesi 🔗</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: ROOM (waiting + setup) ============ -->
+  <section id="screen-room" class="screen hidden">
+    <div class="panel">
+      <div class="code-badge">
+        <span class="label">Bagikan kode ini ke pasanganmu</span>
+        <span id="room-code-display" class="code-pill">-----</span>
+      </div>
+
+      <div class="peer-row">
+        <div class="peer online">
+          <div class="dot">🙂</div>
+          <span class="name">Kamu</span>
+        </div>
+        <div class="peer" id="peer-status">
+          <div class="dot">⏳</div>
+          <span class="name">Pasangan</span>
+        </div>
+      </div>
+      <p id="waiting-text" class="waiting-text">Menunggu pasangan gabung<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+
+      <div id="setup-block" class="hidden">
+        <div style="margin-top:22px;">
+          <p class="section-title">Pilih layout hasil foto</p>
+          <div class="chip-grid" id="layout-chips">
+            <button class="chip" data-layout="strip"><span class="emoji">🎞️</span>Strip</button>
+            <button class="chip" data-layout="grid"><span class="emoji">🔳</span>Grid 2x2</button>
+            <button class="chip" data-layout="single"><span class="emoji">🖼️</span>Single</button>
+          </div>
+
+          <p class="section-title">Pilih filter lucu</p>
+          <div class="chip-grid" id="filter-chips">
+            <button class="chip" data-filter="none"><span class="emoji">🌟</span>Natural</button>
+            <button class="chip" data-filter="pastel"><span class="emoji">🌸</span>Pastel Dream</button>
+            <button class="chip" data-filter="vintage"><span class="emoji">📼</span>Vintage</button>
+            <button class="chip" data-filter="bw"><span class="emoji">🖤</span>Klasik B&amp;W</button>
+            <button class="chip" data-filter="glow"><span class="emoji">💫</span>Dreamy Glow</button>
+            <button class="chip" data-filter="pop"><span class="emoji">🍭</span>Candy Pop</button>
+          </div>
+        </div>
+        <button id="btn-start-session" class="btn btn-primary">Mulai Foto 📸</button>
+      </div>
+    </div>
+    <button id="btn-leave-room" class="btn btn-ghost">Keluar dari sesi</button>
+  </section>
+
+  <!-- ============ SCREEN: BOOTH (camera + countdown) ============ -->
+  <section id="screen-booth" class="screen hidden">
+    <div class="panel">
+      <div class="stage" id="stage">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas"></canvas>
+        <div class="shot-indicator" id="shot-indicator">
+          <span class="pip" data-i="0"></span>
+          <span class="pip" data-i="1"></span>
+          <span class="pip" data-i="2"></span>
+          <span class="pip" data-i="3"></span>
+        </div>
+        <span class="peer-pip" id="peer-pip">Menunggu foto pasangan…</span>
+        <div class="flash" id="flash"></div>
+        <div class="countdown-overlay hidden" id="countdown-overlay">
+          <span class="countdown-number" id="countdown-number">3</span>
+        </div>
+      </div>
+      <p id="booth-status" class="waiting-text">Bersiap-siap ya~</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: RESULT ============ -->
+  <section id="screen-result" class="screen hidden">
+    <div class="result-wrap">
+      <h2 style="color:var(--bubblegum-deep); font-size:22px;">Yeay, selesai! 🎉</h2>
+      <div class="result-canvas-holder">
+        <canvas id="result-canvas"></canvas>
+      </div>
+      <div class="actions-row">
+        <button id="btn-download" class="btn btn-primary">Download 💾</button>
+      </div>
+      <button id="btn-restart" class="btn btn-ghost">Buat sesi baru</button>
+    </div>
+  </section>
+
+  <footer class="credit">Luminae Photobooth · dibuat dengan 💜 + Supabase Realtime</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
